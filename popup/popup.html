@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify 歌词翻译设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <div class="logo-icon">译</div>
+        <div>
+          <h1 class="title">Spotify 歌词翻译</h1>
+          <span class="subtitle">滚动同步纠正 · 日语假名注音</span>
+        </div>
+      </div>
+      <div class="badge">v1.4.2 · Folia</div>
+    </header>
+
+    <!-- Master Switch -->
+    <div class="card toggle-card">
+      <div class="card-info">
+        <span class="card-title">启用歌词翻译</span>
+        <span class="card-desc">自动检测歌词并实时双语呈现</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="enabled-toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <!-- Options Section -->
+    <div class="section">
+      <!-- Target Language -->
+      <div class="form-group">
+        <label for="target-lang" class="label">翻译目标语言</label>
+        <select id="target-lang" class="select">
+          <option value="zh-CN">简体中文 (Simplified Chinese)</option>
+          <option value="zh-TW">繁体中文 (Traditional Chinese)</option>
+          <option value="en">英语 (English)</option>
+          <option value="ja">日语 (Japanese)</option>
+          <option value="ko">韩语 (Korean)</option>
+          <option value="es">西班牙语 (Spanish)</option>
+          <option value="fr">法语 (French)</option>
+          <option value="de">德语 (German)</option>
+          <option value="ru">俄语 (Russian)</option>
+        </select>
+      </div>
+
+      <!-- Display Mode & Layout -->
+      <div class="form-group">
+        <label class="label">排版与展示模式</label>
+        <div class="mode-selector">
+          <button type="button" class="mode-btn active" data-mode="bilingual" data-layout="sub">双语上下换行</button>
+          <button type="button" class="mode-btn" data-mode="bilingual" data-layout="inline">双语同行显示</button>
+          <button type="button" class="mode-btn" data-mode="translation-only" data-layout="sub">仅显示译文</button>
+        </div>
+      </div>
+
+      <!-- Folia Multi-Source Lyrics Engine Card -->
+      <div class="checkbox-card folia-source-card">
+        <div class="card-head-row">
+          <div class="checkbox-row">
+            <span class="folia-source-icon">🎵</span>
+            <span class="checkbox-title">Folia 多源歌词引擎</span>
+          </div>
+          <span id="lyrics-source-badge" class="source-badge">自动匹配</span>
+        </div>
+        <div class="source-selector">
+          <button type="button" class="source-btn active" data-source="auto">⚡ 自动首选</button>
+          <button type="button" class="source-btn" data-source="netease">🔴 网易云</button>
+          <button type="button" class="source-btn" data-source="qq">🟢 QQ音乐</button>
+          <button type="button" class="source-btn" data-source="lrclib">🌐 LRCLIB</button>
+        </div>
+        <div class="manual-search-row">
+          <button type="button" id="manual-search-btn" class="btn-manual-search">
+            <span class="search-icon">🔍</span>
+            <span id="search-btn-text">一键重新精准搜索当前歌曲</span>
+          </button>
+        </div>
+        <p class="checkbox-desc">多源级联引擎（网易云 ➔ QQ音乐 ➔ LRCLIB），彻底解决「歌詞はまだ同期されていません」无法自动滚动问题。</p>
+      </div>
+
+      <!-- Apple Music / Folia Visual Stage Card -->
+      <div class="checkbox-card folia-card">
+        <div class="card-head-row">
+          <div class="checkbox-row">
+            <input type="checkbox" id="folia-mode-toggle" checked>
+            <label for="folia-mode-toggle" class="checkbox-title">✨ Apple Music 流光舞台视觉</label>
+          </div>
+          <span class="folia-tag">Apple Style</span>
+        </div>
+        <p class="checkbox-desc">开启左侧 3D 浮动封面、自适应动态封面光场、活动行聚焦锐利与未播行景深微虚，体验奢华播放舞台。</p>
+      </div>
+
+      <!-- Japanese Pronunciation (Hiragana) Card -->
+      <div class="checkbox-card pron-card">
+        <div class="card-head-row">
+          <div class="checkbox-row">
+            <input type="checkbox" id="japanese-pron-toggle" checked>
+            <label for="japanese-pron-toggle" class="checkbox-title">🌸 日语读音注音 (平假名)</label>
+          </div>
+          <select id="pron-type-select" class="mini-select">
+            <option value="hiragana">平假名</option>
+            <option value="romaji">罗马音</option>
+          </select>
+        </div>
+        <p class="checkbox-desc">针对日文歌词自动标注平假名读音（如「桜」➔「さくら」），完美解决不认识汉字读音的困扰，跟唱更流畅！</p>
+      </div>
+
+      <!-- Auto-scroll Sync Option -->
+      <div class="checkbox-card">
+        <div class="checkbox-row">
+          <input type="checkbox" id="auto-scroll-toggle" checked>
+          <label for="auto-scroll-toggle" class="checkbox-title">🎯 智能居中滚动同步 (推荐开启)</label>
+        </div>
+        <p class="checkbox-desc">解决因加入多行译文增加高度，导致 Spotify 原生滚动滞后脱节的问题，始终将当前播放行稳定对齐在视区中心。</p>
+      </div>
+
+      <!-- Font Size Slider -->
+      <div class="form-group">
+        <div class="range-header">
+          <label for="font-size-slider" class="label">译文字号比例</label>
+          <span id="font-size-val" class="range-val">75%</span>
+        </div>
+        <input type="range" id="font-size-slider" min="50" max="100" step="5" value="75" class="range-slider">
+      </div>
+
+      <!-- Opacity Slider -->
+      <div class="form-group">
+        <div class="range-header">
+          <label for="opacity-slider" class="label">译文清晰度</label>
+          <span id="opacity-val" class="range-val">85%</span>
+        </div>
+        <input type="range" id="opacity-slider" min="40" max="100" step="5" value="85" class="range-slider">
+      </div>
+
+      <!-- Floating Button Toggle -->
+      <div class="checkbox-row">
+        <input type="checkbox" id="floating-btn-toggle" checked>
+        <label for="floating-btn-toggle">在 Spotify 歌词页面显示浮动快捷开关 [译]</label>
+      </div>
+    </div>
+
+    <!-- Cache Management & Status -->
+    <div class="card footer-card">
+      <div class="cache-info">
+        <span class="cache-text" id="cache-stats-text">正在统计缓存...</span>
+        <button type="button" id="clear-cache-btn" class="btn-secondary">清空缓存</button>
+      </div>
+    </div>
+
+    <!-- Footer link / tip -->
+    <div class="tip-bar">
+      <span>💡 打开 open.spotify.com 点击麦克风图标查看歌词</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

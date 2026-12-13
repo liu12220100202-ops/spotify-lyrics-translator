@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://music.163.com/"
+        },
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://music.163.com"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||music.163.com/",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "Referer",
+          "operation": "set",
+          "value": "https://y.qq.com/"
+        },
+        {
+          "header": "Origin",
+          "operation": "set",
+          "value": "https://y.qq.com"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "||c.y.qq.com/",
+      "resourceTypes": [
+        "xmlhttprequest",
+        "other"
+      ]
+    }
+  }
+]
